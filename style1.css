@@ -1,0 +1,204 @@
+/* =====================
+   CSS VARIABLES SYSTEM
+===================== */
+:root {
+  --primary: #00e5ff;
+  --secondary: #7c4dff;
+  --accent: #ff6ec7;
+  --dark: #0f172a;
+  --glass: rgba(255,255,255,0.15);
+  --border-glass: rgba(255,255,255,0.25);
+}
+
+/* =====================
+   RESET
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =====================
+   BODY BACKGROUND (LAYERED)
+===================== */
+body {
+  font-family: 'Nunito', sans-serif;
+  background:
+    radial-gradient(circle at top left, #00e5ff40, transparent 40%),
+    radial-gradient(circle at bottom right, #ff6ec740, transparent 40%),
+    linear-gradient(135deg, #020617, #020617);
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+/* =====================
+   HERO SECTION (PREMIUM)
+===================== */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+
+/* animated gradient overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    var(--primary),
+    var(--secondary),
+    var(--accent)
+  );
+  opacity: 0.15;
+  animation: gradientMove 10s infinite alternate;
+  z-index: -1;
+}
+
+.hero-content {
+  text-align: center;
+  padding: 4rem;
+  border-radius: 30px;
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  animation: floatIn 1.2s ease forwards;
+}
+
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  background: linear-gradient(90deg, #fff, #00e5ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #020617;
+  font-weight: 700;
+}
+
+/* =====================
+   FEATURE CARDS (3D)
+===================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  padding: 4rem 8%;
+}
+
+.feature-card {
+  position: relative;
+  padding: 2.5rem;
+  border-radius: 25px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.feature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, transparent, #ffffff30, transparent);
+  opacity: 0;
+  transition: 0.6s;
+}
+
+.feature-card:hover {
+  transform: rotateX(10deg) rotateY(-10deg) scale(1.05);
+  box-shadow: 0 30px 80px #00e5ff40;
+}
+
+.feature-card:hover::after {
+  opacity: 1;
+}
+
+/* =====================
+   CAROUSEL IMAGE GLOW
+===================== */
+.carousel img {
+  width: 100%;
+  border-radius: 25px;
+  box-shadow:
+    0 0 40px #00e5ff60,
+    0 40px 80px rgba(0,0,0,0.7);
+  transition: transform 0.6s ease;
+}
+
+.carousel img:hover {
+  transform: scale(1.03);
+}
+
+/* =====================
+   API CARD – NEUMORPHIC
+===================== */
+.api-box {
+  background: linear-gradient(145deg, #020617, #0f172a);
+  padding: 3rem;
+  border-radius: 30px;
+  box-shadow:
+    inset 5px 5px 10px #000,
+    inset -5px -5px 10px #1e293b;
+  text-align: center;
+}
+
+.api button {
+  margin-top: 1.5rem;
+  padding: 0.8rem 2.5rem;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #020617;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.api button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px #ff6ec780;
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(90deg, #020617, #0f172a);
+  border-top: 1px solid #ffffff20;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes gradientMove {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

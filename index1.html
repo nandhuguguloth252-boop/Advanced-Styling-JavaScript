@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Styling & JavaScript</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Nunito&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    
+    <h1>Advanced Styling & JavaScript</h1>
+    <p>Interactive • Responsive • API-Driven Web UI</p>
+  </div>
+</header>
+
+<!-- OBJECTIVE -->
+<section class="objective">
+  <div class="glass-box">
+    <h2>🎯 Objective</h2>
+    <p>
+      Gain advanced skills in CSS and JavaScript by building interactive,
+      responsive, and API-powered web applications.
+    </p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <h2 class="section-title">🚀 Advanced Concepts Implemented</h2>
+
+  <div class="grid">
+    <div class="feature-card g1">
+      📱 Responsive Design  
+      <p>Media Queries for mobile, tablet & desktop</p>
+    </div>
+
+    <div class="feature-card g2">
+      🖼 Image Carousel  
+      <p>JavaScript-powered interactive slider</p>
+    </div>
+
+    <div class="feature-card g3">
+      🌐 API Integration  
+      <p>Fetch real-time data using JavaScript</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE CAROUSEL -->
+<section class="carousel-section">
+  <h2>🖼 Image Carousel</h2>
+
+  <div class="carousel">
+    <img id="carouselImg" src="https://picsum.photos/600/350?random=1" />
+    <div class="controls">
+      <button onclick="prevImg()">◀</button>
+      <button onclick="nextImg()">▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- API SECTION -->
+<section class="api">
+  <h2>🌐 Live API Data</h2>
+  <p>Random Joke fetched using JavaScript API</p>
+
+  <div class="api-box">
+    <p id="joke">Click the button to load a joke 🤣</p>
+    <button onclick="getJoke()">Get Joke</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Advanced Web Project • HTML • CSS • JavaScript</p>
+</footer>
+
+<script src="script1.js"></script>
+</body>
+</html>
